@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    container_name: fastapi_app
+    ports:
+      - "${FASTAPI_PORT:-8000}:${FASTAPI_PORT:-8000}"
+    restart : unless-stopped
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
+    networks:
+      - monitoring-network
+
+networks:
+  monitoring-network:
+    external: true
